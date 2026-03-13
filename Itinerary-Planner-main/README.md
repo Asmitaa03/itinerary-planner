@@ -1,0 +1,60 @@
+# Itinerary Planner
+
+A full-stack web application for planning trips with personalized tour package recommendations based on user preferences (budget, duration, accommodation, destination).
+
+## Tech Stack
+
+- **Backend:** Java 21, Spring Boot 3.4, Spring Security, Spring Data MongoDB
+- **Frontend:** Vaadin 24 (Flow)
+- **Database:** MongoDB
+- **Build:** Maven
+
+## Features
+
+- **User authentication** — Registration and login with BCrypt password hashing; session-based auth
+- **User preferences** — Set budget range, trip duration, accommodation type, and destination to get tailored recommendations
+- **Tour package recommendations** — Filter packages by budget (with tolerance), duration, accommodation, and trip type
+- **Place recommendations** — Cosine similarity on preference vectors over 40+ Indian destinations (beach, cultural, adventure, etc.)
+- **Custom trip builder** — Select interests (beach, cultural, adventure, etc.) and get recommended places for a custom itinerary
+
+## Prerequisites
+
+- **Java 21**
+- **Maven 3.6+**
+- **MongoDB** running locally on `localhost:27017` (or set `spring.data.mongodb.uri` in `application.properties`)
+
+## How to Run
+
+1. Start MongoDB (e.g. `mongod` or your local MongoDB service).
+2. From the project root:
+
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
+   On Windows:
+
+   ```bash
+   mvnw.cmd spring-boot:run
+   ```
+
+3. Open [http://localhost:8080](http://localhost:8080) in a browser.
+
+## Configuration
+
+- **MongoDB:** Default URI is `mongodb://localhost:27017/itinerary_planner`. Override with `spring.data.mongodb.uri` or environment variables.
+- **Port:** Default is 8080. Set `PORT` env var to change (e.g. `PORT=9090`).
+- **API keys:** For any future external APIs, use environment variables or `application.properties`; do not commit keys.
+
+## Project Structure
+
+- `src/main/java/.../views/` — Vaadin UI views (Login, Register, Dashboard, Preferences, Custom Trip, My Trips)
+- `src/main/java/.../service/` — Business logic (Auth, User, TourPackage, Place, UserPreferences)
+- `src/main/java/.../repositories/` — Spring Data MongoDB repositories
+- `src/main/java/.../model/` — Domain entities (User, UserPreferences, TourPackage, Place)
+- `src/main/java/.../config/` — Spring configuration (e.g. Security)
+- `src/main/java/.../controllers/` — REST controllers (e.g. auth)
+
+## License
+
+This project is for portfolio/educational use.
