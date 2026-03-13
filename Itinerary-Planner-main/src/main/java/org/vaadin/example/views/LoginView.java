@@ -14,10 +14,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.UIScope;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
-import org.vaadin.example.model.User;
 import org.vaadin.example.service.AuthService;
 import org.vaadin.example.service.UserService;
 
@@ -33,15 +30,21 @@ public class LoginView extends VerticalLayout {
         this.userService = userService;
 
         setAlignItems(Alignment.CENTER);
-
-        H1 title = new H1("Login Page");
         addClassName("centered-content");
-        title.getStyle().set("color", "#0FBAAEff");
 
+        Div card = new Div();
+        card.addClassName("auth-card");
+
+        H1 title = new H1("Welcome back");
+        title.addClassName("auth-title");
+        Span subtitle = new Span("Sign in to plan your next trip.");
+        subtitle.addClassName("auth-subtitle");
+        subtitle.getStyle().set("display", "block");
 
         TextField usernameField = new TextField("Username");
         PasswordField passwordField = new PasswordField("Password");
-        Button loginButton = new Button("Login");
+        Button loginButton = new Button("Sign in");
+        loginButton.addClassName("primary");
 
         // Login Button Functionality
         loginButton.addClickListener(e -> {
@@ -67,22 +70,16 @@ public class LoginView extends VerticalLayout {
 
         Div divider = new Div();
         divider.addClassName("login-divider");
-
-        // The "Register" word as a clickable link
-        Anchor registerLink = new Anchor("register", "Register");
-        registerLink.getStyle().set("color", "blue").set("text-decoration", "none");
-
-        // Normal text before the link
-        Span text = new Span(" if you don't have an account ");
-
-        // Add everything to the divider
-        divider.add(registerLink, text);
+        Span text = new Span("Don't have an account? ");
+        Anchor registerLink = new Anchor("register", "Create account");
+        divider.add(text, registerLink);
 
         VerticalLayout formLayout = new VerticalLayout(usernameField, passwordField, loginButton, divider);
         formLayout.addClassName("login-form");
-
         formLayout.setAlignItems(Alignment.CENTER);
+        formLayout.setSpacing(true);
 
-        add(title, formLayout);
+        card.add(title, subtitle, formLayout);
+        add(card);
     }
 }

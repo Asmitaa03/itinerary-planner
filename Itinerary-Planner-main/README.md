@@ -17,6 +17,7 @@ A full-stack web application for planning trips with personalized tour package r
 - **Place recommendations** — Cosine similarity on preference vectors over 40+ Indian destinations (beach, cultural, adventure, etc.)
 - **Custom trip builder** — Select interests (beach, cultural, adventure, etc.) and get recommended places for a custom itinerary
 - **AI Smart Suggest** — Describe your ideal trip in plain language; OpenAI suggests budget, duration, accommodation, and destination (optional; requires API key)
+- **Explore live places** — OpenTripMap API integration: pick a destination and load real POIs (attractions, restaurants, etc.) with details (optional; requires free API key)
 
 ## Prerequisites
 
@@ -45,8 +46,9 @@ A full-stack web application for planning trips with personalized tour package r
 
 - **MongoDB:** Default URI is `mongodb://localhost:27017/itinerary_planner`. Override with `spring.data.mongodb.uri` or environment variables.
 - **Port:** Default is 8080. Set `PORT` env var to change (e.g. `PORT=9090`).
-- **AI Smart Suggest (optional):** Set `OPENAI_API_KEY` to your [OpenAI API key](https://platform.openai.com/api-keys). On the Preferences page, use "Describe your ideal trip" and click "Get AI suggestions" to fill preferences from natural language. If unset, the feature is disabled and a message is shown.
-- **API keys:** For any external APIs, use environment variables or `application.properties`; do not commit keys.
+- **AI Smart Suggest (optional):** Set `OPENAI_API_KEY` to your [OpenAI API key](https://platform.openai.com/api-keys). On the Preferences page, use "Describe your ideal trip" and click "Get AI suggestions" to fill preferences from natural language. If unset, the feature is disabled.
+- **Explore live places (optional):** Set `OPENTRIPMAP_API_KEY` to your [OpenTripMap API key](https://opentripmap.io/product) (free). On the Custom Trip page, use "Explore live places (OpenTripMap)" to load real points of interest for a city (e.g. Goa, Manali). If unset, the feature is disabled.
+- **API keys:** Use environment variables or `application.properties`; do not commit keys.
 
 ## Project Structure
 

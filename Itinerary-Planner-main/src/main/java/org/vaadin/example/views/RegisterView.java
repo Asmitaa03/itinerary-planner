@@ -3,7 +3,9 @@ package org.vaadin.example.views;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
@@ -25,13 +27,21 @@ public class RegisterView extends VerticalLayout {
 
         this.userService = userService;
         setAlignItems(Alignment.CENTER);
-
-        H1 title = new H1("Register Page");
         addClassName("centered-content");
+
+        Div card = new Div();
+        card.addClassName("auth-card");
+
+        H1 title = new H1("Create account");
+        title.addClassName("auth-title");
+        Span subtitle = new Span("Join to start planning your trips.");
+        subtitle.addClassName("auth-subtitle");
+        subtitle.getStyle().set("display", "block");
 
         TextField usernameField = new TextField("Username");
         PasswordField passwordField = new PasswordField("Password");
         Button registerButton = new Button("Register");
+        registerButton.addClassName("primary");
 
         // Register Button Functionality
         registerButton.addClickListener(e -> {
@@ -61,7 +71,9 @@ public class RegisterView extends VerticalLayout {
         VerticalLayout formLayout = new VerticalLayout(usernameField, passwordField, registerButton);
         formLayout.addClassName("register-form");
         formLayout.setAlignItems(Alignment.CENTER);
+        formLayout.setSpacing(true);
 
-        add(title, formLayout);
+        card.add(title, subtitle, formLayout);
+        add(card);
     }
 }

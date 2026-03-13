@@ -33,12 +33,9 @@ import java.util.List; import java.util.Optional; import java.util.Set; import j
         configureTripTypeFilter();
 
         // Custom Trip button
-        Button customTripBtn = new Button("🎒 Custom Trip", click -> UI.getCurrent().navigate("custom-trip"));
-        customTripBtn.getStyle()
-                .set("margin-top", "10px")
-                .set("background-color", "#007bff")
-                .set("color", "white")
-                .set("border-radius", "6px");
+        Button customTripBtn = new Button("Custom Trip", click -> UI.getCurrent().navigate("custom-trip"));
+        customTripBtn.addClassName("primary");
+        customTripBtn.getStyle().set("margin-top", "8px");
 
         // Header layout with filter
         HorizontalLayout header = new HorizontalLayout(title, tripTypeFilter);
@@ -52,6 +49,7 @@ import java.util.List; import java.util.Optional; import java.util.Set; import j
                 .set("grid-template-columns", "repeat(auto-fit, minmax(300px, 1fr))")
                 .set("gap", "20px");
 
+        packageCountLabel.addClassName("package-count");
         add(header, customTripBtn, packageCountLabel, divider, packagesContainer);
 
         loadTourPackages("All"); // Initially load all
@@ -94,7 +92,6 @@ import java.util.List; import java.util.Optional; import java.util.Set; import j
             }
 
             packageCountLabel.setText("Showing " + filteredPackages.size() + " out of " + tourPackages.size() + " packages");
-            packageCountLabel.getStyle().set("color", "#f4e285ff");
 
             filteredPackages.forEach(this::addTourPackageCard);
 
@@ -107,14 +104,9 @@ import java.util.List; import java.util.Optional; import java.util.Set; import j
         VerticalLayout card = new VerticalLayout();
         card.addClassName("tour-card");
         card.setWidthFull();
-        card.getStyle()
-                .set("border", "1px solid #ddd")
-                .set("border-radius", "8px")
-                .set("padding", "15px")
-                .set("box-shadow", "0 2px 5px rgba(0, 0, 0, 0.1)");
 
         H3 packageTitle = new H3("Trip: " + tourPackage.getId());
-        packageTitle.getStyle().set("margin", "0");
+        packageTitle.getStyle().set("margin", "0").set("font-size", "1.1rem");
 
         Div details = new Div();
         details.getElement().setProperty("innerHTML",

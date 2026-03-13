@@ -17,10 +17,12 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.vaadin.example.layout.MainLayout;
+import org.vaadin.example.model.OpenTripMapPlace;
 import org.vaadin.example.model.Place;
 import org.vaadin.example.model.TourPackage;
 import org.vaadin.example.repositories.TourPackageRepository;
 import org.vaadin.example.service.AuthService;
+import org.vaadin.example.service.OpenTripMapService;
 import org.vaadin.example.service.PlaceService;
 
 import java.util.ArrayList;
@@ -32,6 +34,7 @@ public class CustomTripView extends VerticalLayout implements BeforeEnterObserve
 
     private final PlaceService placeService;
     private final TourPackageRepository tourPackageRepository;
+    private final OpenTripMapService openTripMapService;
     private List<Place> lastResults = new ArrayList<>();
     private final AuthService authService;
 
@@ -43,9 +46,11 @@ public class CustomTripView extends VerticalLayout implements BeforeEnterObserve
     }
 
     @Autowired
-    public CustomTripView(PlaceService placeService, TourPackageRepository tourPackageRepository, AuthService authService) {
+    public CustomTripView(PlaceService placeService, TourPackageRepository tourPackageRepository,
+                          OpenTripMapService openTripMapService, AuthService authService) {
         this.placeService = placeService;
         this.tourPackageRepository = tourPackageRepository;
+        this.openTripMapService = openTripMapService;
         this.authService = authService;
 
         // Set up the layout
@@ -136,6 +141,96 @@ public class CustomTripView extends VerticalLayout implements BeforeEnterObserve
         Dialog infoDialog = new Dialog();
         infoDialog.setWidth("400px");
 
+        // --- Explore live places (OpenTripMap API) ---
+        com.vaadin.flow.component.combobox.ComboBox<String> exploreDestinationCombo = new com.vaadin.flow.component.combobox.ComboBox<>("Destination");
+        exploreDestinationCombo.setItems("Goa", "Manali", "Jaipur", "Rishikesh", "Agra", "Udaipur", "Darjeeling", "Kolkata", "Varanasi", "Mumbai", "Delhi", "Chennai", "Pondicherry", "Shimla", "Ooty", "Coorg", "Leh");
+        exploreDestinationCombo.setPlaceholder("Select or type a city");
+        exploreDestinationCombo.setAllowCustomValue(true);
+        exploreDestinationCombo.setWidth("200px");
+
+        Button loadLivePlacesButton = new Button("Load live places (OpenTripMap)");
+        loadLivePlacesButton.getStyle().set("margin-top", "8px");
+
+        VerticalLayout livePlacesContainer = new VerticalLayout();
+        livePlacesContainer.setVisible(false);
+
+        Dialog poiDetailsDialog = new Dialog();
+        poiDetailsDialog.setWidth("450px");
+
+        loadLivePlacesButton.addClickListener(ev -> {
+            String dest = exploreDestinationCombo.getValue();
+            if (dest == null || dest.isBlank()) {
+                Notification.show("Select or type a destination first.");
+                return;
+            }
+            if (!openTripMapService.isConfigured()) {
+                Notification.show("OpenTripMap API key not set. Set OPENTRIPMAP_API_KEY to enable live places.", 5000, Notification.Position.MIDDLE);
+                return;
+            }
+            openTripMapService.getCoordinatesForDestination(dest).ifPresentOrElse(
+                    coords -> {
+                        double lat = coords[0];
+                        double lon = coords[1];
+                        List<OpenTripMapPlace> places = openTripMapService.getPlacesInRadius(lat, lon);
+                        livePlacesContainer.removeAll();
+                        livePlacesContainer.setVisible(true);
+                        if (places.isEmpty()) {
+                            livePlacesContainer.add(new Paragraph("No places found near " + dest + ". Try another destination."));
+                        } else {
+                            livePlacesContainer.add(new H3("Places near " + dest + " (live from OpenTripMap):"));
+                            HorizontalLayout row = new HorizontalLayout();
+                            row.getStyle().set("flex-wrap", "wrap");
+                            for (OpenTripMapPlace poi : places) {
+                                Div card = new Div();
+                                card.getStyle()
+                                        .set("border", "1px solid #4a90d9")
+                                        .set("padding", "12px")
+                                        .set("margin", "8px")
+                                        .set("border-radius", "8px")
+                                        .set("width", "220px")
+                                        .set("box-shadow", "2px 2px 5px rgba(0,0,0,0.1)")
+                                        .set("background-color", "#f0f7ff")
+                                        .set("cursor", "pointer");
+                                String name = poi.getName() != null && !poi.getName().isBlank() ? poi.getName() : "(Unnamed place)";
+                                card.add(new H3(name));
+                                if (poi.getKinds() != null) {
+                                    String kinds = poi.getKinds().length() > 60 ? poi.getKinds().substring(0, 57) + "..." : poi.getKinds();
+                                    card.add(new Paragraph(kinds.replace(",", ", ")));
+                                }
+                                card.addClickListener(click -> {
+                                    poiDetailsDialog.removeAll();
+                                    poiDetailsDialog.add(new Paragraph("Loading..."));
+                                    poiDetailsDialog.open();
+                                    openTripMapService.getPlaceDetails(poi.getXid()).ifPresentOrElse(
+                                            details -> {
+                                                poiDetailsDialog.removeAll();
+                                                poiDetailsDialog.add(new H3(details.getName() != null ? details.getName() : name));
+                                                if (details.getWikipediaExtract() != null && details.getWikipediaExtract().getText() != null) {
+                                                    String text = details.getWikipediaExtract().getText();
+                                                    if (text.length() > 500) text = text.substring(0, 497) + "...";
+                                                    poiDetailsDialog.add(new Paragraph(text));
+                                                } else if (details.getKinds() != null) {
+                                                    poiDetailsDialog.add(new Paragraph("Category: " + details.getKinds()));
+                                                }
+                                                Button closeBtn = new Button("Close", c -> poiDetailsDialog.close());
+                                                poiDetailsDialog.add(closeBtn);
+                                            },
+                                            () -> {
+                                                poiDetailsDialog.removeAll();
+                                                poiDetailsDialog.add(new Paragraph("Could not load details for this place."));
+                                                poiDetailsDialog.add(new Button("Close", c -> poiDetailsDialog.close()));
+                                            }
+                                    );
+                                });
+                                row.add(card);
+                            }
+                            livePlacesContainer.add(row);
+                        }
+                    },
+                    () -> Notification.show("Unknown destination. Try: Goa, Manali, Jaipur, etc.")
+            );
+        });
+
         searchButton.addClickListener(e -> {
             try {
                 List<Double> userVector = new ArrayList<>();
@@ -152,7 +247,10 @@ public class CustomTripView extends VerticalLayout implements BeforeEnterObserve
                 lastResults = results;
                 removeAll();
 
-                add(title, checkboxLayout, budgetLabel, budgetLayout, searchButton);
+                add(title, checkboxLayout, budgetLabel, budgetLayout, searchButton,
+                        new com.vaadin.flow.component.html.Hr(),
+                        new H3("Explore live places (OpenTripMap API)"),
+                        exploreDestinationCombo, loadLivePlacesButton, livePlacesContainer);
 
                 if (results.isEmpty()) {
                     add(new Paragraph("No relevant places found for your preferences."));
@@ -210,6 +308,9 @@ public class CustomTripView extends VerticalLayout implements BeforeEnterObserve
             }
         });
 
-        add(title, checkboxLayout, budgetLabel, budgetLayout, searchButton);
+        add(title, checkboxLayout, budgetLabel, budgetLayout, searchButton,
+                new com.vaadin.flow.component.html.Hr(),
+                new H3("Explore live places (OpenTripMap API)"),
+                exploreDestinationCombo, loadLivePlacesButton, livePlacesContainer);
     }
 }

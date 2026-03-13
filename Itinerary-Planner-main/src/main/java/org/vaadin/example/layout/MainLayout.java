@@ -23,20 +23,29 @@ public class MainLayout extends VerticalLayout implements RouterLayout {
         // Sidebar
         VerticalLayout sidebar = new VerticalLayout();
         sidebar.addClassName("sidebar");
-        sidebar.setWidth("20vw");
+        sidebar.setWidth("260px");
 
         H2 logo = new H2("Itinerary Planner");
-        logo.getStyle().set("margin-bottom", "20px");
+        logo.addClassName("logo");
+        logo.getStyle().set("margin", "0");
 
-        Anchor homeLink = new Anchor("dashboard", "Home");
-        Anchor tripsLink = new Anchor("my-trips", "My Trips");
-        Anchor customTripLink = new Anchor("custom-trip", "Custom Trip");
-        Anchor preferencesLink = new Anchor("preferences", "Preferences");
+        Anchor homeLink = new Anchor("dashboard", "");
+        homeLink.add(new Icon(VaadinIcon.HOME), new Span("Home"));
+        Anchor tripsLink = new Anchor("my-trips", "");
+        tripsLink.add(new Icon(VaadinIcon.CALENDAR_USER), new Span("My Trips"));
+        Anchor customTripLink = new Anchor("custom-trip", "");
+        customTripLink.add(new Icon(VaadinIcon.MAP_MARKER), new Span("Custom Trip"));
+        Anchor preferencesLink = new Anchor("preferences", "");
+        preferencesLink.add(new Icon(VaadinIcon.COG), new Span("Preferences"));
 
-        // Content layout
+        for (Anchor a : new Anchor[]{homeLink, tripsLink, customTripLink, preferencesLink}) {
+            a.getStyle().set("display", "flex").set("align-items", "center").set("gap", "10px");
+            a.getChildren().forEach(c -> { if (c instanceof Icon) c.addClassName("nav-icon"); });
+        }
+
         VerticalLayout content = new VerticalLayout(logo, homeLink, tripsLink, customTripLink, preferencesLink);
-        content.setSpacing(true);
-        content.setPadding(true);
+        content.setSpacing(false);
+        content.setPadding(false);
         content.setSizeFull();
         content.setAlignItems(FlexComponent.Alignment.START);
 

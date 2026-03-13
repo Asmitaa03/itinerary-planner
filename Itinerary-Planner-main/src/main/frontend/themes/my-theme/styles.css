@@ -1,93 +1,310 @@
 /*
-   CSS styling examples for the Vaadin app.
-
-   Visit https://vaadin.com/docs/styling/application-theme/ for more information.
+   Material Design 3 (Material You) inspired theme for Itinerary Planner.
+   Vaadin-only; no React. Uses M3 color roles, typography, elevation, and shape.
 */
 
 :root {
-    --c1: #051622ff; /* Dark Rich Black */
-    --c2: #0FBAAEff; /* Bright Teal */
-    --c3: #666a86ff; /* Muted Grayish Blue */
-    --c4: #dec5e3ff; /* Soft Thistle */
-    --c5: #f4e285ff; /* Warm Flax Yellow */
-    --c6: #BDE2F0; /* Light Sky Blue */
+    /* ===== Material 3 color roles (light theme) ===== */
+    --md-sys-color-primary: #6750a4;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #eaddff;
+    --md-sys-color-on-primary-container: #21005d;
+    --md-sys-color-secondary: #625b71;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #e8def8;
+    --md-sys-color-on-secondary-container: #1d192b;
+    --md-sys-color-tertiary: #7d5260;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #ffd8e4;
+    --md-sys-color-on-tertiary-container: #31111d;
+    --md-sys-color-surface: #fef7ff;
+    --md-sys-color-on-surface: #1d1b20;
+    --md-sys-color-surface-variant: #e7e0ec;
+    --md-sys-color-on-surface-variant: #49454f;
+    --md-sys-color-outline: #79747e;
+    --md-sys-color-outline-variant: #cac4d0;
+    --md-sys-color-background: #fef7ff;
+    --md-sys-color-on-background: #1d1b20;
+    --md-sys-color-error: #b3261e;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #f9dedc;
+    --md-sys-color-on-error-container: #410e0b;
+    /* State layer opacities (hover, pressed, etc.) */
+    --md-sys-state-hover-opacity: 0.08;
+    --md-sys-state-focus-opacity: 0.12;
+    --md-sys-state-pressed-opacity: 0.12;
 
-    --tour-card-bg: #f7f7f7; /* Light Neutral Gray for contrast */
-    --tour-card-border: #ddd; /* Subtle border color */
-    --tour-card-text: #333; /* Dark gray for readability */
-}
+    /* Convenience aliases */
+    --color-primary: var(--md-sys-color-primary);
+    --color-primary-hover: #5a4a8f;
+    --color-primary-muted: var(--md-sys-color-primary-container);
+    --color-surface: var(--md-sys-color-surface);
+    --color-surface-2: var(--md-sys-color-surface-variant);
+    --color-background: var(--md-sys-color-background);
+    --color-text: var(--md-sys-color-on-surface);
+    --color-text-secondary: var(--md-sys-color-on-surface-variant);
+    --color-text-muted: var(--md-sys-color-outline);
+    --color-border: var(--md-sys-color-outline-variant);
 
-vaadin-combo-box {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-}
+    /* M3 shape (rounded corners) */
+    --md-sys-shape-corner-extra-small: 4px;
+    --md-sys-shape-corner-small: 8px;
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-extra-large: 28px;
+    --md-sys-shape-corner-full: 9999px;
+    --radius-sm: var(--md-sys-shape-corner-small);
+    --radius-md: var(--md-sys-shape-corner-medium);
+    --radius-lg: var(--md-sys-shape-corner-large);
+    --radius-xl: var(--md-sys-shape-corner-extra-large);
+    --radius-full: var(--md-sys-shape-corner-full);
 
-vaadin-combo-box::part(input-field) {
-    background-color: var(--c6);
-    border: 2px solid var(--c2);
-    border-radius: 8px;
-    padding: 8px;
-    font-size: 0.9rem;
-    height: 6vh;
-    width: 10vw;
-}
-
-vaadin-combo-box::part(label) {
-    color: var(--c2);
-    font-size: 1rem;
-    font-weight: bold;
-}
-
-vaadin-combo-box::part(toggle-button) {
-    color: var(--c1);
-    font-size: 10px;
+    /* M3 elevation (shadow) */
+    --md-sys-elevation-0: none;
+    --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+    --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+    --md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.15), 0 2px 3px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.15), 0 4px 4px rgba(0, 0, 0, 0.3);
+    --shadow-sm: var(--md-sys-elevation-1);
+    --shadow-md: var(--md-sys-elevation-2);
+    --shadow-lg: var(--md-sys-elevation-3);
+    --shadow-card: var(--md-sys-elevation-1);
 }
 
 html, body {
     height: 100%;
     margin: 0;
     padding: 0;
-    --lumo-font-family: Poppins;
-    background-color: var(--c1);
+    --lumo-font-family: "Roboto", "Segoe UI", system-ui, sans-serif;
+    background: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-surface);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.15px;
+    line-height: 1.5;
 }
 
-.landing-page {
+/* ========== Layout (M3 surface + elevation) ========== */
+.main-layout {
+    min-height: 100vh;
+    padding-left: 280px;
+    padding-right: 24px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    background: var(--md-sys-color-background);
 }
 
-.centered-content {
+.sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: var(--md-sys-color-surface) !important;
+    border-right: 1px solid var(--md-sys-color-outline-variant);
+    padding: 24px 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px;
+    box-shadow: var(--md-sys-elevation-1);
+    z-index: 40;
+}
+
+.sidebar .logo {
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--md-sys-color-primary);
+    margin: 0 0 24px 0;
+    letter-spacing: 0;
+}
+
+.sidebar a {
     display: flex;
-    justify-content: center; /* Centers horizontally */
-    align-items: center; /* Centers vertically (if needed) */
-    height: 100vh; /* Full height of the viewport */
-    margin-right: 22vw;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--md-sys-shape-corner-large);
+    text-decoration: none;
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.1px;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
-@keyframes typewriter {
-    0% {
-        width: 0;
-    }
-    100% {
-        width: 100%;
-    }
+.sidebar a:hover {
+    background: rgba(103, 80, 164, var(--md-sys-state-hover-opacity));
+    color: var(--md-sys-color-primary);
 }
 
-@keyframes blink {
-    50% {
-        border-color: transparent;
-    }
+.sidebar a:active {
+    background: rgba(103, 80, 164, var(--md-sys-state-pressed-opacity));
+}
+
+.sidebar .nav-icon {
+    opacity: 0.8;
+}
+
+.sidebar .user-profile {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.sidebar .username {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+}
+
+/* ========== Auth (M3 filled card) ========== */
+.centered-content {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: var(--md-sys-color-background);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 424px;
+    background: var(--md-sys-color-surface);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    padding: 48px 40px;
+    box-shadow: var(--md-sys-elevation-2);
+    border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.auth-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--md-sys-color-on-surface);
+    margin: 0 0 8px 0;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-align: center;
+    width: 100%;
+}
+
+.auth-subtitle {
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+    margin: 0 0 32px 0;
+    letter-spacing: 0.25px;
+    text-align: center;
+    width: 100%;
+}
+
+.login-form,
+.register-form {
+    border: none !important;
+    padding: 0 !important;
+    max-width: none !important;
+    background: transparent !important;
+    width: 100%;
+}
+
+.login-divider {
+    width: 100%;
+    text-align: center;
+    border: none;
+    margin: 24px 0 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+    letter-spacing: 0.25px;
+}
+
+.login-divider a {
+    display: inline;
+}
+
+.login-divider a {
+    color: var(--md-sys-color-primary);
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.1px;
+}
+
+.login-divider a:hover {
+    text-decoration: underline;
+}
+
+/* ========== Buttons (M3 filled & tonal) ========== */
+vaadin-button.primary,
+.primary-btn,
+.create-trip-button,
+.search-button {
+    background: var(--md-sys-color-primary) !important;
+    color: var(--md-sys-color-on-primary) !important;
+    border-radius: var(--md-sys-shape-corner-full) !important;
+    font-weight: 500 !important;
+    font-size: 0.875rem !important;
+    letter-spacing: 0.1px !important;
+    padding: 10px 24px !important;
+    border: none !important;
+    box-shadow: var(--md-sys-elevation-0) !important;
+    text-transform: none !important;
+    min-height: 40px !important;
+    transition: box-shadow 0.2s ease, background 0.2s ease;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+
+vaadin-button.primary:hover,
+.primary-btn:hover,
+.create-trip-button:hover,
+.search-button:hover {
+    background: var(--color-primary-hover) !important;
+    box-shadow: var(--md-sys-elevation-1) !important;
+}
+
+vaadin-button.primary:active,
+.primary-btn:active {
+    box-shadow: var(--md-sys-elevation-0) !important;
+}
+
+.logout-button {
+    margin-top: 8px;
+    width: 100%;
+    background: var(--md-sys-color-surface-variant) !important;
+    color: var(--md-sys-color-on-secondary-container) !important;
+    border-radius: var(--md-sys-shape-corner-full) !important;
+    padding: 10px 16px !important;
+    font-weight: 500;
+    font-size: 0.875rem;
+    border: none !important;
+    text-transform: none !important;
+}
+
+.logout-button:hover {
+    background: var(--md-sys-color-error-container) !important;
+    color: var(--md-sys-color-on-error-container) !important;
+}
+
+/* ========== Typography (M3 type scale) ========== */
+.tagline {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--md-sys-color-on-surface);
+    margin: 0 0 16px 0;
+    letter-spacing: 0;
+    line-height: 1.35;
 }
 
 .title {
-    color: var(--c2);
-    display: inline-block;
-    font-size: 3rem;
-    font-weight: bold;
-    white-space: nowrap;
-    overflow: hidden;
-    width: 0;
-    border-right: 3px solid white;
-    animation: typewriter 2s steps(12, end) forwards, blink 0.75s step-end infinite;
-    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--md-sys-color-on-surface);
+    margin: 0;
+    letter-spacing: 0;
 }
 
 .title-wrapper {
@@ -95,269 +312,140 @@ html, body {
     justify-content: center;
     align-items: center;
     min-height: 10vh;
-    text-align: center;
 }
 
-.tagline {
-    color: var(--c6);
-    opacity: 80%;
-    font-weight: bold;
-    font-size: 2rem;
+/* ========== Form controls (M3 outlined style) ========== */
+vaadin-text-field::part(input-field),
+vaadin-number-field::part(input-field),
+vaadin-date-picker::part(input-field),
+vaadin-password-field::part(input-field) {
+    background: transparent !important;
+    border: 1px solid var(--md-sys-color-outline) !important;
+    border-radius: var(--md-sys-shape-corner-extra-small) !important;
+    padding: 16px !important;
+    font-size: 1rem !important;
+    min-height: 56px !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.paragraph {
-    color: gray;
-    font-size: 1.2rem;
+vaadin-text-field::part(input-field):focus-within,
+vaadin-number-field::part(input-field):focus-within,
+vaadin-date-picker::part(input-field):focus-within,
+vaadin-password-field::part(input-field):focus-within {
+    border-color: var(--md-sys-color-primary) !important;
+    border-width: 2px !important;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
-.create-trip-button {
-    color: var(--c1);
-    background-color: #45ACD1;
-    border-radius: 25px;
-    padding: 12px 24px;
-    font-size: 1.2rem;
+vaadin-text-field::part(label),
+vaadin-number-field::part(label),
+vaadin-date-picker::part(label),
+vaadin-password-field::part(label) {
+    color: var(--md-sys-color-on-surface-variant) !important;
+    font-weight: 400 !important;
+    font-size: 1rem !important;
+    letter-spacing: 0.5px !important;
 }
 
-.create-trip-button:hover {
-    color: var(--c1);
-    background-color: var(--c4);
-    border-radius: 25px;
-    padding: 12px 24px;
-    font-size: 1.2rem;
+vaadin-combo-box::part(input-field) {
+    background: transparent !important;
+    border: 1px solid var(--md-sys-color-outline) !important;
+    border-radius: var(--md-sys-shape-corner-extra-small) !important;
+    min-height: 56px !important;
 }
 
-.welcome-msg {
-    color: var(--c6);
+vaadin-combo-box::part(input-field):focus-within {
+    border-color: var(--md-sys-color-primary) !important;
+    border-width: 2px !important;
 }
 
-.login-form {
-    border: 1px solid #ccc;
-    padding: 20px;
-    border-radius: 8px;
-    max-width: 300px;
-    background-color: white;
+vaadin-combo-box::part(label) {
+    color: var(--md-sys-color-on-surface-variant) !important;
+    font-weight: 400 !important;
+    font-size: 1rem !important;
 }
 
-.login-divider {
-    width: 100%;
-    text-align: center;
-    border-top: 1px solid #ccc;
-    margin: 10px 0;
-    padding-top: 5px;
-}
-
-.logout-button {
-    margin-top: auto; /* Push to bottom */
-    width: 100%;
-    background-color: #e74c3c;
-    color: white;
-    border-radius: 8px;
-    padding: 10px;
-    text-align: center;
-}
-
-.logout-button:hover {
-    background-color: #c0392b;
-}
-
-.register-form {
-    border: 1px solid #ccc;
-    padding: 20px;
-    border-radius: 8px;
-    max-width: 300px;
-    background-color: white;
-}
-
-.dashboard-layout {
-    display: flex;
-    height: 100vh; /* Full height */
-}
-
-.sidebar {
-    background-color: var(--c6) !important;
-    position: relative;
-    background-color: #f4f4f4;
-    width: 100%;
-    padding: 20px 10px;
-    height: 95vh; /* Reduce height slightly for a floating effect */
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-    flex-shrink: 0;
-    position: fixed;
-    top: 50%;
-    left: 15px; /* Small gap from the left */
-    transform: translateY(-50%); /* Centers it vertically */
-    border-radius: 15px; /* Rounded corners */
-    transition: all 0.3s ease-in-out;
-}
-
-/* Hover effect - sidebar expands slightly */
-.sidebar:hover {
-    width: calc(20vw + 10px); /* Slightly wider on hover */
-    max-width: 360px;
-    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.15);
-}
-
-/* Sidebar links */
-.sidebar a {
-    display: block;
-    padding: 10px 15px;
-    text-decoration: none;
-    color: #333;
-    border-radius: 10px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-/* Make background color fill entire width of sidebar */
-.sidebar a:hover {
-    background-color: #45ACD1;
-    width: calc(100% + 20px);
-    margin-left: -10px;
-    border-radius: 10px;
-}
-
-.content-area {
-    width: calc(100vw - 20vw); /* Takes remaining width after sidebar */
-    margin-left: 20vw; /* Shifts content to the right of the sidebar */
-    padding: 20px;
-    overflow-y: auto;
-    transition: width 0.3s ease-in-out, margin-left 0.3s ease-in-out; /* Smooth transition */
-}
-
-.dashboard-content {
-    display: flex;
-    align-items: center;
-    flex-grow: 1; /* Ensures it takes the remaining space */
-    padding: 20px;
-    overflow-y: auto;
-}
-
-.sidebar-wrapper {
-    padding: 2vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 20vw;
-    height: 100vh;
-}
-
-.main-layout {
-    height: 100vh;
-    width: 100vw;
-    padding-left: 22vw;
-    padding-right: 2.5vw;
-}
-
-.main-container {
-    padding: 2vw;
-    width: 80vw;
-    height: 100vh;
-}
-
-.divider {
-    border: 0;
-    height: 1px;
-    background: linear-gradient(to right, #ff7e5f, #feb47b);
-    margin: 0 0;
-}
-
+/* ========== Cards (M3 elevated surface) ========== */
 .tour-card {
-    background-color: var(--tour-card-bg);
-    border: 1px solid var(--tour-card-border);
-    color: var(--tour-card-text);
-    padding: 1rem;
-    border-radius: 0.625rem;
-    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
-    margin-top: 1rem;
-    margin-bottom: 1rem;
+    background: var(--md-sys-color-surface) !important;
+    border: 1px solid var(--md-sys-color-outline-variant) !important;
+    border-radius: var(--md-sys-shape-corner-large) !important;
+    padding: 24px !important;
+    box-shadow: var(--md-sys-elevation-1) !important;
+    color: var(--md-sys-color-on-surface) !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    width: 100% !important;
+}
+
+.tour-card:hover {
+    box-shadow: var(--md-sys-elevation-2) !important;
+    border-color: var(--md-sys-color-outline) !important;
+}
+
+.package-count {
     font-size: 0.875rem;
-    width: 30%;
+    color: var(--md-sys-color-on-surface-variant);
+    letter-spacing: 0.25px;
 }
 
-.package-count{
-    font-size: 1rem;
-    color: var(--c2);
-}
-
-.custom-trip-view {
-    padding: 20px;
-    color: var(--c6); /* Light Sky Blue for text */
-    background-color: var(--c1); /* Dark Rich Black for background */
-}
-
-.checkbox{
-    color: var(--c6); /* Light Sky Blue for text */
+/* ========== Custom Trip view ========== */
+.custom-trip-view .tagline,
+.checkbox-title {
+    color: var(--md-sys-color-on-surface) !important;
+    font-weight: 500;
     font-size: 1rem;
 }
 
-.checkbox-title{
-    color: var(--c5); /* Bright Teal for title */
-    font-size: 1rem;
-    margin-bottom: 10px;
-}
-
-.checkbox-layout {
-    margin-bottom: 20px;
-    color: var(--c6); /* Light Sky Blue for text */
+.checkbox {
+    color: var(--md-sys-color-on-surface) !important;
 }
 
 .budget-label {
-    color: var(--c5); /* Warm Flax Yellow for labels */
-    margin-bottom: 10px;
-    margin-top: 40px;
+    color: var(--md-sys-color-on-surface) !important;
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+    margin-top: 24px;
+    letter-spacing: 0.25px;
 }
 
-.search-button {
-    margin-top: 20px;
-    background-color: var(--c2); /* Bright Teal for button */
-    color: var(--c1); /* Dark Rich Black for text */
-    border-radius: 8px;
-    padding: 10px 20px;
+/* ========== Content area ========== */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
 }
 
-.search-button:hover {
-    background-color: var(--c4); /* Soft Thistle for hover effect */
-    color: var(--c1); /* Dark Rich Black for text */
+.content-area {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* Example: the style is applied only to the textfields which have the bordered class name. */
-vaadin-text-field.bordered::part(input-field) {
-    box-shadow: inset 0 0 0 1px var(--lumo-contrast-30pct);
-    background-color: var(--lumo-base-color);
+/* ========== Dividers (M3) ========== */
+.divider {
+    border: none;
+    height: 1px;
+    background: var(--md-sys-color-outline-variant);
+    margin: 24px 0;
 }
 
-/* Ensure text fields are clearly visible */
-vaadin-text-field::part(input-field),
-vaadin-number-field::part(input-field),
-vaadin-date-picker::part(input-field) {
-    background-color: var(--c6); /* Light sky blue for contrast */
-    color: var(--c1); /* Dark text for readability */
-    border: 2px solid var(--c2); /* Bright teal border */
-    border-radius: 8px;
-    padding: 8px;
-    font-size: 1rem;
-    height: 7vh; /* Consistent height */
+/* ========== Utility ========== */
+.paragraph {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.875rem;
+    letter-spacing: 0.25px;
 }
 
-/* Adjust labels for better readability */
-vaadin-text-field::part(label),
-vaadin-number-field::part(label),
-vaadin-date-picker::part(label) {
-    color: var(--c5); /* Warm flax yellow for visibility */
-    font-weight: bold;
-    display: flex;
-    justify-content: center; /* Centers the label horizontally */
-    text-align: center; /* Ensures text alignment */
-    width: 100%; /* Ensures full width */
+.welcome-msg {
+    color: var(--md-sys-color-on-surface-variant);
 }
 
-/* Placeholder text visibility */
-vaadin-text-field::part(input-field)::placeholder,
-vaadin-number-field::part(input-field)::placeholder,
-vaadin-date-picker::part(input-field)::placeholder {
-    color: var(--c3); /* Muted grayish blue */
+/* ========== Vaadin button default (M3 tonal where no .primary) ========== */
+vaadin-button:not(.primary) {
+    border-radius: var(--md-sys-shape-corner-full) !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0.1px !important;
 }
-
